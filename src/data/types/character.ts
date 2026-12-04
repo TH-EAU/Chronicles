@@ -6,7 +6,6 @@ export interface Character {
   nickname?: string;
   title?: string;
   role?: string;
-  stateId?: string;
   imageBlob?: Blob;
   description?: string;
   createdAt: number;

@@ -34,6 +34,22 @@ export function useCreatePositionMutation() {
   });
 }
 
+export function useUpdatePositionMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, patch }: { id: string; patch: Partial<Position> }) =>
+      positionRepository.update(id, patch),
+    onSuccess: (updated) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.positions.byCharacter(updated.characterId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.positions.byProject(updated.projectId),
+      });
+    },
+  });
+}
+
 export function useRemovePositionMutation() {
   const queryClient = useQueryClient();
   return useMutation({

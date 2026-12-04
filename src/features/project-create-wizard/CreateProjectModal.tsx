@@ -3,13 +3,12 @@ import { Button, Group, Modal } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useNavigate } from 'react-router';
-import dayjs from 'dayjs';
 import { createProjectFormInitialValues, type CreateProjectFormValues } from './types';
 import { TimelineStep } from './steps/TimelineStep';
 import { MapStep } from './steps/MapStep';
 import { useCreateProjectMutation } from '../../data/hooks/useProjects';
 import { useCreateMapMutation } from '../../data/hooks/useMaps';
-import { SECONDS_PER_PRESET_UNIT } from '../../domain/time/constants';
+import { buildEphemeralTimeConfig } from './timeConfigPreview';
 
 interface CreateProjectModalProps {
   opened: boolean;
@@ -47,23 +46,12 @@ export function CreateProjectModal({ opened, onClose }: CreateProjectModalProps)
       return;
     }
 
-    const secondsPerUnit =
-      values.timeUnit === 'custom'
-        ? values.customSecondsPerUnit
-        : (SECONDS_PER_PRESET_UNIT[values.timeUnit] ?? 1);
-
     try {
       const project = await createProject.mutateAsync({
         name: values.name,
         description: values.description || undefined,
-        timeConfig: {
-          unit: values.timeUnit,
-          secondsPerUnit,
-          calendar:
-            values.isCalendarAnchored && values.calendarStartDate
-              ? { startDate: dayjs(values.calendarStartDate).toISOString() }
-              : undefined,
-        },
+        timeConfig: buildEphemeralTimeConfig(values),
+        endTick: values.hasEndTick ? values.endTick : undefined,
       });
 
       await createMap.mutateAsync({

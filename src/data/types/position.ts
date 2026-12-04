@@ -5,5 +5,6 @@ export interface Position {
   x: number;
   y: number;
   tick: number;
+  stateId?: string;
   createdAt: number;
 }

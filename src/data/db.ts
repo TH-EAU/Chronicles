@@ -28,6 +28,16 @@ class ChroniclesDB extends Dexie {
       characterStates: 'id, projectId',
       positions: 'id, projectId, characterId, tick, [characterId+tick]',
     });
+    // v2: stateId moved from Character (static) to Position (per-keyframe) —
+    // drop the now-unused characters.stateId index.
+    this.version(2).stores({
+      projects: 'id, updatedAt',
+      maps: 'id, projectId, updatedAt',
+      events: 'id, projectId, parentId, startTick',
+      characters: 'id, projectId',
+      characterStates: 'id, projectId',
+      positions: 'id, projectId, characterId, tick, [characterId+tick]',
+    });
   }
 }
 

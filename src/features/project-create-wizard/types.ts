@@ -8,6 +8,8 @@ export interface CreateProjectFormValues {
   isCalendarAnchored: boolean;
   /** Raw value from Mantine's DateTimePicker: a 'YYYY-MM-DD HH:mm:ss' string, or null. */
   calendarStartDate: string | null;
+  hasEndTick: boolean;
+  endTick: number;
   mapName: string;
   mapImageFile: File | null;
   mapImageWidth: number;
@@ -25,6 +27,8 @@ export const createProjectFormInitialValues: CreateProjectFormValues = {
   customSecondsPerUnit: 3600,
   isCalendarAnchored: false,
   calendarStartDate: null,
+  hasEndTick: false,
+  endTick: 0,
   mapName: '',
   mapImageFile: null,
   mapImageWidth: 0,

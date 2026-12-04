@@ -1,9 +1,13 @@
 import { AppShell, Group, Title } from '@mantine/core';
-import { Outlet } from 'react-router';
+import { Outlet, useMatch } from 'react-router';
+
+export const APP_HEADER_HEIGHT = 56;
 
 export function AppLayout() {
+  const isTimelineRoute = Boolean(useMatch('/project/:projectId'));
+
   return (
-    <AppShell header={{ height: 56 }} padding="md">
+    <AppShell header={{ height: APP_HEADER_HEIGHT }} padding={isTimelineRoute ? 0 : 'md'}>
       <AppShell.Header>
         <Group h="100%" px="md">
           <Title order={3}>Chronicles</Title>

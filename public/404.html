@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>chronicles</title>
+    <script type="text/javascript">
+      // GitHub Pages has no server-side rewrite for SPA routes, so a direct
+      // load or refresh of e.g. /Chronicles/project/abc hits this 404 page.
+      // Encode the real path into a query string and redirect to the app
+      // root, where the inline script in index.html restores it via
+      // history.replaceState before React Router reads the URL.
+      var path = location.pathname + location.search + location.hash;
+      location.replace('/Chronicles/?redirect=' + encodeURIComponent(path));
+    </script>
+  </head>
+  <body></body>
+</html>

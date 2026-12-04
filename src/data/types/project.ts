@@ -5,6 +5,7 @@ export interface Project {
   name: string;
   description?: string;
   timeConfig: TimeConfig;
+  endTick?: number;
   createdAt: number;
   updatedAt: number;
 }
